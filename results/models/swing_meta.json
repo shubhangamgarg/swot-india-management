@@ -1,0 +1,6 @@
+{
+  "model": "swing",
+  "n_lakes": 5202,
+  "positive_class": "managed_reservoir",
+  "threshold_m": 1.2295999999999934
+}

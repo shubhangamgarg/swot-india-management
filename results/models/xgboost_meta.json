@@ -1,0 +1,5 @@
+{
+  "model": "xgboost",
+  "n_lakes": 5202,
+  "positive_class": "managed_reservoir"
+}

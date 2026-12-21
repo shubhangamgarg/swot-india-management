@@ -1,0 +1,956 @@
+{
+ "data": {
+  "raw_obs": 4051710,
+  "raw_lakes": 111500,
+  "filtered_obs": 2224673,
+  "lakes": 66247,
+  "duplicates": 391308,
+  "outliers_labeled": 6458,
+  "outliers_unlabeled": 25051,
+  "final_obs": 1801856,
+  "labeled_obs": 138061,
+  "unlabeled_obs": 1663795,
+  "labeled_lakes": 5202,
+  "managed": 3142,
+  "natural": 2060,
+  "unlabeled_lakes": 61045,
+  "time_start": "2023-07-26",
+  "time_end": "2026-09-16",
+  "obs_per_lake_q": [
+   8.0,
+   22.0,
+   53.0
+  ],
+  "gap_days_q": [
+   2.5,
+   13.4,
+   20.9,
+   41.7,
+   83.5
+  ],
+  "gap_zero_frac": 0.06324926870049648,
+  "lakes_in_india": 63552,
+  "area_lt_0p5_unlabeled_frac": 0.9168973707920387,
+  "truncated_lakes": 341,
+  "filter_steps": [
+   {
+    "filter": "quality_f in [0, 1]",
+    "n_before": 4051710,
+    "n_after": 3774399,
+    "n_rejected": 277311
+   },
+   {
+    "filter": "wse_u < 0.25 m",
+    "n_before": 3774399,
+    "n_after": 3379566,
+    "n_rejected": 394833
+   },
+   {
+    "filter": "dark_frac < 0.25",
+    "n_before": 3379566,
+    "n_after": 3076883,
+    "n_rejected": 302683
+   },
+   {
+    "filter": "layovr_val < 0.3",
+    "n_before": 3076883,
+    "n_after": 2477375,
+    "n_rejected": 599508
+   },
+   {
+    "filter": "ice_clim_f == 0",
+    "n_before": 2477375,
+    "n_after": 2398195,
+    "n_rejected": 79180
+   },
+   {
+    "filter": "ice_dyn_f in [0, -999]",
+    "n_before": 2398195,
+    "n_after": 2398195,
+    "n_rejected": 0
+   },
+   {
+    "filter": "partial_f==0 or area_coverage >= 0.8",
+    "n_before": 2398195,
+    "n_after": 2390232,
+    "n_rejected": 7963
+   },
+   {
+    "filter": "xtrk_dist in [10, 60] km",
+    "n_before": 2390232,
+    "n_after": 2382464,
+    "n_rejected": 7768
+   },
+   {
+    "filter": "xovr_cal_q in [0, 1]",
+    "n_before": 2382464,
+    "n_after": 2313902,
+    "n_rejected": 68562
+   },
+   {
+    "filter": ">= 8 valid passes per lake",
+    "n_before": 2313902,
+    "n_after": 2224673,
+    "n_rejected": 89229
+   }
+  ]
+ },
+ "behaviour": {
+  "swing_median": {
+   "managed_reservoir": 3.11,
+   "natural_lake": 1.47
+  },
+  "examples": {
+   "managed_reservoir": [
+    "265856",
+    "100756"
+   ],
+   "natural_lake": [
+    "131113",
+    "181073"
+   ]
+  },
+  "clim_median": {
+   "managed_reservoir": [
+    0.0,
+    -0.06,
+    -0.33,
+    -0.5,
+    -0.65,
+    -0.75,
+    -0.5,
+    0.29,
+    0.69,
+    0.76,
+    0.52,
+    0.28
+   ],
+   "natural_lake": [
+    -0.05,
+    -0.08,
+    -0.03,
+    -0.1,
+    -0.09,
+    -0.01,
+    0.02,
+    0.1,
+    0.06,
+    0.03,
+    -0.02,
+    0.1
+   ]
+  },
+  "managed_lt1km2": 1906,
+  "natural_lt1km2": 5,
+  "managed_area_median": 0.23835499999999998,
+  "natural_area_median": 166.46092199999998
+ },
+ "cv": [
+  {
+   "model": "swing",
+   "order": "ordered",
+   "balanced_accuracy_mean": 0.6659,
+   "balanced_accuracy_std": 0.0186,
+   "f1_managed_mean": 0.7848,
+   "f1_managed_std": 0.0126,
+   "auc_mean": 0.6795,
+   "auc_std": 0.022,
+   "accuracy_mean": 0.7097,
+   "accuracy_std": 0.0173,
+   "seconds_mean": 5.28,
+   "seconds_std": 0.0447
+  },
+  {
+   "model": "xgboost",
+   "order": "ordered",
+   "balanced_accuracy_mean": 0.8995,
+   "balanced_accuracy_std": 0.0109,
+   "f1_managed_mean": 0.9271,
+   "f1_managed_std": 0.0073,
+   "auc_mean": 0.9572,
+   "auc_std": 0.0052,
+   "accuracy_mean": 0.9098,
+   "accuracy_std": 0.0093,
+   "seconds_mean": 1.32,
+   "seconds_std": 1.0085
+  },
+  {
+   "model": "minirocket",
+   "order": "ordered",
+   "balanced_accuracy_mean": 0.8907,
+   "balanced_accuracy_std": 0.0097,
+   "f1_managed_mean": 0.9176,
+   "f1_managed_std": 0.007,
+   "auc_mean": 0.9564,
+   "auc_std": 0.0075,
+   "accuracy_mean": 0.8991,
+   "accuracy_std": 0.0087,
+   "seconds_mean": 40.98,
+   "seconds_std": 3.6602
+  },
+  {
+   "model": "minirocket",
+   "order": "shuffled",
+   "balanced_accuracy_mean": 0.8772,
+   "balanced_accuracy_std": 0.0149,
+   "f1_managed_mean": 0.9101,
+   "f1_managed_std": 0.01,
+   "auc_mean": 0.9459,
+   "auc_std": 0.0077,
+   "accuracy_mean": 0.8887,
+   "accuracy_std": 0.0128,
+   "seconds_mean": 7.98,
+   "seconds_std": 2.272
+  },
+  {
+   "model": "inceptiontime",
+   "order": "ordered",
+   "balanced_accuracy_mean": 0.8464,
+   "balanced_accuracy_std": 0.025,
+   "f1_managed_mean": 0.8851,
+   "f1_managed_std": 0.0191,
+   "auc_mean": 0.9121,
+   "auc_std": 0.0167,
+   "accuracy_mean": 0.8583,
+   "accuracy_std": 0.0231,
+   "seconds_mean": 1228.86,
+   "seconds_std": 323.4975
+  },
+  {
+   "model": "inceptiontime",
+   "order": "shuffled",
+   "balanced_accuracy_mean": 0.7889,
+   "balanced_accuracy_std": 0.057,
+   "f1_managed_mean": 0.856,
+   "f1_managed_std": 0.0266,
+   "auc_mean": 0.8836,
+   "auc_std": 0.0221,
+   "accuracy_mean": 0.8141,
+   "accuracy_std": 0.0422,
+   "seconds_mean": 1036.78,
+   "seconds_std": 49.8588
+  },
+  {
+   "model": "bigru",
+   "order": "ordered",
+   "balanced_accuracy_mean": 0.8642,
+   "balanced_accuracy_std": 0.0104,
+   "f1_managed_mean": 0.9017,
+   "f1_managed_std": 0.0099,
+   "auc_mean": 0.9237,
+   "auc_std": 0.0119,
+   "accuracy_mean": 0.8777,
+   "accuracy_std": 0.0115,
+   "seconds_mean": 243.9,
+   "seconds_std": 31.1214
+  },
+  {
+   "model": "bigru",
+   "order": "shuffled",
+   "balanced_accuracy_mean": 0.8589,
+   "balanced_accuracy_std": 0.0116,
+   "f1_managed_mean": 0.8973,
+   "f1_managed_std": 0.009,
+   "auc_mean": 0.9165,
+   "auc_std": 0.0105,
+   "accuracy_mean": 0.8724,
+   "accuracy_std": 0.011,
+   "seconds_mean": 222.24,
+   "seconds_std": 20.5503
+  }
+ ],
+ "ablation": [
+  {
+   "model": "bigru",
+   "balanced_accuracy_drop_mean": 0.0053,
+   "balanced_accuracy_drop_sd": 0.0044,
+   "balanced_accuracy_folds_ordered_better": 4,
+   "f1_managed_drop_mean": 0.0044,
+   "f1_managed_drop_sd": 0.0029,
+   "f1_managed_folds_ordered_better": 4,
+   "auc_drop_mean": 0.0072,
+   "auc_drop_sd": 0.0062,
+   "auc_folds_ordered_better": 4,
+   "accuracy_drop_mean": 0.0054,
+   "accuracy_drop_sd": 0.0036,
+   "accuracy_folds_ordered_better": 4
+  },
+  {
+   "model": "inceptiontime",
+   "balanced_accuracy_drop_mean": 0.0575,
+   "balanced_accuracy_drop_sd": 0.0572,
+   "balanced_accuracy_folds_ordered_better": 4,
+   "f1_managed_drop_mean": 0.0291,
+   "f1_managed_drop_sd": 0.0304,
+   "f1_managed_folds_ordered_better": 4,
+   "auc_drop_mean": 0.0285,
+   "auc_drop_sd": 0.0156,
+   "auc_folds_ordered_better": 5,
+   "accuracy_drop_mean": 0.0442,
+   "accuracy_drop_sd": 0.046,
+   "accuracy_folds_ordered_better": 4
+  },
+  {
+   "model": "minirocket",
+   "balanced_accuracy_drop_mean": 0.0135,
+   "balanced_accuracy_drop_sd": 0.0065,
+   "balanced_accuracy_folds_ordered_better": 5,
+   "f1_managed_drop_mean": 0.0075,
+   "f1_managed_drop_sd": 0.0054,
+   "f1_managed_folds_ordered_better": 5,
+   "auc_drop_mean": 0.0105,
+   "auc_drop_sd": 0.0037,
+   "auc_folds_ordered_better": 5,
+   "accuracy_drop_mean": 0.0104,
+   "accuracy_drop_sd": 0.0064,
+   "accuracy_folds_ordered_better": 5
+  }
+ ],
+ "runtime_s_per_fold": [
+  {
+   "model": "bigru",
+   "order": "ordered",
+   "seconds": 243.9
+  },
+  {
+   "model": "bigru",
+   "order": "shuffled",
+   "seconds": 222.2
+  },
+  {
+   "model": "inceptiontime",
+   "order": "ordered",
+   "seconds": 1228.9
+  },
+  {
+   "model": "inceptiontime",
+   "order": "shuffled",
+   "seconds": 1036.8
+  },
+  {
+   "model": "minirocket",
+   "order": "ordered",
+   "seconds": 41.0
+  },
+  {
+   "model": "minirocket",
+   "order": "shuffled",
+   "seconds": 8.0
+  },
+  {
+   "model": "swing",
+   "order": "ordered",
+   "seconds": 5.3
+  },
+  {
+   "model": "xgboost",
+   "order": "ordered",
+   "seconds": 1.3
+  }
+ ],
+ "by_size": [
+  {
+   "model": "swing",
+   "bin": "<0.1",
+   "n": 1233,
+   "n_managed": 1233,
+   "accuracy": 0.794,
+   "recall_managed": 0.794,
+   "recall_natural": NaN
+  },
+  {
+   "model": "swing",
+   "bin": "0.1\u20131",
+   "n": 678,
+   "n_managed": 673,
+   "accuracy": 0.882,
+   "recall_managed": 0.887,
+   "recall_natural": 0.2
+  },
+  {
+   "model": "swing",
+   "bin": "1\u20135",
+   "n": 252,
+   "n_managed": 221,
+   "accuracy": 0.889,
+   "recall_managed": 0.968,
+   "recall_natural": 0.323
+  },
+  {
+   "model": "swing",
+   "bin": "5\u201350",
+   "n": 1186,
+   "n_managed": 449,
+   "accuracy": 0.588,
+   "recall_managed": 0.927,
+   "recall_natural": 0.381
+  },
+  {
+   "model": "swing",
+   "bin": ">50",
+   "n": 1853,
+   "n_managed": 566,
+   "accuracy": 0.644,
+   "recall_managed": 0.968,
+   "recall_natural": 0.502
+  },
+  {
+   "model": "xgboost",
+   "bin": "<0.1",
+   "n": 1233,
+   "n_managed": 1233,
+   "accuracy": 0.982,
+   "recall_managed": 0.982,
+   "recall_natural": NaN
+  },
+  {
+   "model": "xgboost",
+   "bin": "0.1\u20131",
+   "n": 678,
+   "n_managed": 673,
+   "accuracy": 0.948,
+   "recall_managed": 0.954,
+   "recall_natural": 0.2
+  },
+  {
+   "model": "xgboost",
+   "bin": "1\u20135",
+   "n": 252,
+   "n_managed": 221,
+   "accuracy": 0.853,
+   "recall_managed": 0.891,
+   "recall_natural": 0.581
+  },
+  {
+   "model": "xgboost",
+   "bin": "5\u201350",
+   "n": 1186,
+   "n_managed": 449,
+   "accuracy": 0.761,
+   "recall_managed": 0.891,
+   "recall_natural": 0.682
+  },
+  {
+   "model": "xgboost",
+   "bin": ">50",
+   "n": 1853,
+   "n_managed": 566,
+   "accuracy": 0.95,
+   "recall_managed": 0.942,
+   "recall_natural": 0.954
+  },
+  {
+   "model": "minirocket",
+   "bin": "<0.1",
+   "n": 1233,
+   "n_managed": 1233,
+   "accuracy": 0.975,
+   "recall_managed": 0.975,
+   "recall_natural": NaN
+  },
+  {
+   "model": "minirocket",
+   "bin": "0.1\u20131",
+   "n": 678,
+   "n_managed": 673,
+   "accuracy": 0.914,
+   "recall_managed": 0.918,
+   "recall_natural": 0.4
+  },
+  {
+   "model": "minirocket",
+   "bin": "1\u20135",
+   "n": 252,
+   "n_managed": 221,
+   "accuracy": 0.821,
+   "recall_managed": 0.851,
+   "recall_natural": 0.613
+  },
+  {
+   "model": "minirocket",
+   "bin": "5\u201350",
+   "n": 1186,
+   "n_managed": 449,
+   "accuracy": 0.748,
+   "recall_managed": 0.84,
+   "recall_natural": 0.692
+  },
+  {
+   "model": "minirocket",
+   "bin": ">50",
+   "n": 1853,
+   "n_managed": 566,
+   "accuracy": 0.95,
+   "recall_managed": 0.954,
+   "recall_natural": 0.949
+  },
+  {
+   "model": "inceptiontime",
+   "bin": "<0.1",
+   "n": 1233,
+   "n_managed": 1233,
+   "accuracy": 0.93,
+   "recall_managed": 0.93,
+   "recall_natural": NaN
+  },
+  {
+   "model": "inceptiontime",
+   "bin": "0.1\u20131",
+   "n": 678,
+   "n_managed": 673,
+   "accuracy": 0.891,
+   "recall_managed": 0.895,
+   "recall_natural": 0.4
+  },
+  {
+   "model": "inceptiontime",
+   "bin": "1\u20135",
+   "n": 252,
+   "n_managed": 221,
+   "accuracy": 0.774,
+   "recall_managed": 0.814,
+   "recall_natural": 0.484
+  },
+  {
+   "model": "inceptiontime",
+   "bin": "5\u201350",
+   "n": 1186,
+   "n_managed": 449,
+   "accuracy": 0.715,
+   "recall_managed": 0.889,
+   "recall_natural": 0.609
+  },
+  {
+   "model": "inceptiontime",
+   "bin": ">50",
+   "n": 1853,
+   "n_managed": 566,
+   "accuracy": 0.902,
+   "recall_managed": 0.905,
+   "recall_natural": 0.901
+  },
+  {
+   "model": "bigru",
+   "bin": "<0.1",
+   "n": 1233,
+   "n_managed": 1233,
+   "accuracy": 0.942,
+   "recall_managed": 0.942,
+   "recall_natural": NaN
+  },
+  {
+   "model": "bigru",
+   "bin": "0.1\u20131",
+   "n": 678,
+   "n_managed": 673,
+   "accuracy": 0.906,
+   "recall_managed": 0.906,
+   "recall_natural": 0.8
+  },
+  {
+   "model": "bigru",
+   "bin": "1\u20135",
+   "n": 252,
+   "n_managed": 221,
+   "accuracy": 0.837,
+   "recall_managed": 0.887,
+   "recall_natural": 0.484
+  },
+  {
+   "model": "bigru",
+   "bin": "5\u201350",
+   "n": 1186,
+   "n_managed": 449,
+   "accuracy": 0.714,
+   "recall_managed": 0.918,
+   "recall_natural": 0.59
+  },
+  {
+   "model": "bigru",
+   "bin": ">50",
+   "n": 1853,
+   "n_managed": 566,
+   "accuracy": 0.935,
+   "recall_managed": 0.954,
+   "recall_natural": 0.926
+  }
+ ],
+ "xgb_importance": {
+  "coverage_max": 0.244,
+  "wse_std": 0.131,
+  "wse_mean": 0.093,
+  "wse_std_mean": 0.069,
+  "wse_min": 0.052,
+  "coverage_min": 0.051,
+  "coverage_std": 0.048,
+  "coverage_mean": 0.046,
+  "xtrk_dist_std": 0.04,
+  "xtrk_dist_mean": 0.038,
+  "dark_frac_std": 0.034,
+  "wse_range": 0.034,
+  "dark_frac_mean": 0.031,
+  "wse_trend": 0.03,
+  "num_observations": 0.03,
+  "wse_max": 0.029
+ },
+ "by_region": [
+  {
+   "region": "Telangana",
+   "n": 795,
+   "managed": 740,
+   "xgboost": 0.701,
+   "minirocket": 0.891
+  },
+  {
+   "region": "Outside India",
+   "n": 759,
+   "managed": 104,
+   "xgboost": 0.869,
+   "minirocket": 0.844
+  },
+  {
+   "region": "Odisha",
+   "n": 513,
+   "managed": 392,
+   "xgboost": 0.971,
+   "minirocket": 0.958
+  },
+  {
+   "region": "Andhra Pradesh",
+   "n": 447,
+   "managed": 63,
+   "xgboost": 0.937,
+   "minirocket": 0.908
+  },
+  {
+   "region": "Gujarat",
+   "n": 402,
+   "managed": 27,
+   "xgboost": 0.866,
+   "minirocket": 0.855
+  },
+  {
+   "region": "Maharashtra",
+   "n": 269,
+   "managed": 222,
+   "xgboost": 0.746,
+   "minirocket": 0.646
+  },
+  {
+   "region": "Madhya Pradesh",
+   "n": 269,
+   "managed": 241,
+   "xgboost": 0.584,
+   "minirocket": 0.509
+  },
+  {
+   "region": "Rajasthan",
+   "n": 221,
+   "managed": 167,
+   "xgboost": 0.711,
+   "minirocket": 0.702
+  },
+  {
+   "region": "Tamil Nadu",
+   "n": 209,
+   "managed": 27,
+   "xgboost": 0.929,
+   "minirocket": 0.889
+  },
+  {
+   "region": "Uttar Pradesh",
+   "n": 175,
+   "managed": 150,
+   "xgboost": 0.667,
+   "minirocket": 0.647
+  }
+ ],
+ "application": {
+  "lakes": 61045,
+  "lakes_india": 59109,
+  "consensus_managed": 54544,
+  "consensus_natural": 6501,
+  "india_managed": 53682,
+  "india_natural": 5427,
+  "agreement": {
+   "2": 3446,
+   "3": 10364,
+   "4": 47235
+  },
+  "per_model_managed": {
+   "xgboost": 57977,
+   "minirocket": 56395,
+   "inceptiontime": 50921,
+   "bigru": 53187
+  },
+  "by_size": [
+   {
+    "bin": "<0.1",
+    "n": 41953,
+    "managed": 0.937,
+    "agree4": 0.818
+   },
+   {
+    "bin": "0.1\u20131",
+    "n": 16417,
+    "managed": 0.833,
+    "agree4": 0.691
+   },
+   {
+    "bin": "1\u20135",
+    "n": 2381,
+    "managed": 0.597,
+    "agree4": 0.568
+   },
+   {
+    "bin": "5\u201350",
+    "n": 229,
+    "managed": 0.672,
+    "agree4": 0.629
+   },
+   {
+    "bin": ">50",
+    "n": 65,
+    "managed": 0.154,
+    "agree4": 0.908
+   }
+  ],
+  "by_tier_all": [
+   {
+    "tier": 0,
+    "size": 54260,
+    "mean": 0.891
+   },
+   {
+    "tier": 2,
+    "size": 3810,
+    "mean": 0.921
+   },
+   {
+    "tier": 3,
+    "size": 2975,
+    "mean": 0.899
+   }
+  ],
+  "by_tier_ge1": [
+   {
+    "tier": 0,
+    "size": 1521,
+    "mean": 0.437
+   },
+   {
+    "tier": 2,
+    "size": 743,
+    "mean": 0.872
+   },
+   {
+    "tier": 3,
+    "size": 411,
+    "mean": 0.662
+   }
+  ],
+  "ge1_lakes": 2675,
+  "state_share": [
+   {
+    "state": "Maharashtra",
+    "n": 8535,
+    "managed": 0.959
+   },
+   {
+    "state": "Andhra Pradesh",
+    "n": 5821,
+    "managed": 0.904
+   },
+   {
+    "state": "Madhya Pradesh",
+    "n": 5762,
+    "managed": 0.953
+   },
+   {
+    "state": "Telengana",
+    "n": 5336,
+    "managed": 0.936
+   },
+   {
+    "state": "Karnataka",
+    "n": 5096,
+    "managed": 0.937
+   },
+   {
+    "state": "Chhattishgarh",
+    "n": 4547,
+    "managed": 0.888
+   },
+   {
+    "state": "Gujarat",
+    "n": 4522,
+    "managed": 0.909
+   },
+   {
+    "state": "Tamilnadu",
+    "n": 4337,
+    "managed": 0.832
+   },
+   {
+    "state": "Rajasthan",
+    "n": 3346,
+    "managed": 0.926
+   },
+   {
+    "state": "Odisha",
+    "n": 2931,
+    "managed": 0.873
+   },
+   {
+    "state": "West Bengal",
+    "n": 2267,
+    "managed": 0.879
+   },
+   {
+    "state": "Uttar Pradesh",
+    "n": 1908,
+    "managed": 0.919
+   },
+   {
+    "state": "Bihar",
+    "n": 1506,
+    "managed": 0.884
+   },
+   {
+    "state": "Jharkhand",
+    "n": 1188,
+    "managed": 0.898
+   },
+   {
+    "state": "Assam",
+    "n": 921,
+    "managed": 0.651
+   },
+   {
+    "state": "Haryana",
+    "n": 624,
+    "managed": 0.872
+   },
+   {
+    "state": "Punjab",
+    "n": 146,
+    "managed": 0.836
+   },
+   {
+    "state": "Kerala",
+    "n": 70,
+    "managed": 0.486
+   },
+   {
+    "state": "Meghalaya",
+    "n": 49,
+    "managed": 0.388
+   },
+   {
+    "state": "Jammu and Kashmir",
+    "n": 32,
+    "managed": 0.188
+   },
+   {
+    "state": "Goa",
+    "n": 25,
+    "managed": 0.48
+   },
+   {
+    "state": "Ladakh",
+    "n": 24,
+    "managed": 0.167
+   },
+   {
+    "state": "Tripura",
+    "n": 21,
+    "managed": 0.714
+   },
+   {
+    "state": "Uttarakhand",
+    "n": 16,
+    "managed": 0.75
+   },
+   {
+    "state": "Delhi",
+    "n": 15,
+    "managed": 1.0
+   },
+   {
+    "state": "Arunachal Pradesh",
+    "n": 13,
+    "managed": 0.231
+   },
+   {
+    "state": "Himachal Pradesh",
+    "n": 12,
+    "managed": 0.5
+   },
+   {
+    "state": "Puducherry",
+    "n": 12,
+    "managed": 0.667
+   },
+   {
+    "state": "Manipur",
+    "n": 8,
+    "managed": 0.75
+   },
+   {
+    "state": "Mizoram",
+    "n": 7,
+    "managed": 1.0
+   },
+   {
+    "state": "Nagaland",
+    "n": 6,
+    "managed": 0.167
+   },
+   {
+    "state": "Sikkim",
+    "n": 3,
+    "managed": 0.0
+   },
+   {
+    "state": "Daman and Diu and Dadra and Nagar Haveli",
+    "n": 2,
+    "managed": 1.0
+   },
+   {
+    "state": "Chandigarh",
+    "n": 1,
+    "managed": 0.0
+   }
+  ],
+  "clim_median": {
+   "managed_reservoir": [
+    0.05,
+    -0.05,
+    -0.22,
+    -0.43,
+    -0.56,
+    -0.6,
+    -0.33,
+    0.21,
+    0.52,
+    0.58,
+    0.4,
+    0.22
+   ],
+   "natural_lake": [
+    0.0,
+    -0.03,
+    -0.1,
+    -0.22,
+    -0.23,
+    -0.19,
+    -0.03,
+    0.13,
+    0.2,
+    0.2,
+    0.11,
+    0.06
+   ]
+  }
+ }
+}

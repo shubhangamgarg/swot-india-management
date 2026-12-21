@@ -1,0 +1,13 @@
+# raw inputs (see data/README.md) and generated files
+data/*
+!data/README.md
+outputs/
+figures/
+tables/
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store

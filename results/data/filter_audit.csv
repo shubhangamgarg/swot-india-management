@@ -1,0 +1,11 @@
+filter,n_before,n_after,n_rejected
+"quality_f in [0, 1]",4051710,3774399,277311
+wse_u < 0.25 m,3774399,3379566,394833
+dark_frac < 0.25,3379566,3076883,302683
+layovr_val < 0.3,3076883,2477375,599508
+ice_clim_f == 0,2477375,2398195,79180
+"ice_dyn_f in [0, -999]",2398195,2398195,0
+partial_f==0 or area_coverage >= 0.8,2398195,2390232,7963
+"xtrk_dist in [10, 60] km",2390232,2382464,7768
+"xovr_cal_q in [0, 1]",2382464,2313902,68562
+>= 8 valid passes per lake,2313902,2224673,89229

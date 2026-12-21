@@ -1,0 +1,41 @@
+# SWOT L2_HR_LakeSP quality filters and labelling parameters used in the paper.
+# Filters are applied in the order of src/filters.py (Table 1 of the paper).
+
+quality:
+  quality_f_valid:      # summary quality flag: 0 = good, 1 = suspect (2+ = degraded/bad, dropped)
+    - 0
+    - 1
+
+wse_uncertainty:
+  baseline: 0.25        # metres; keep wse_u < 0.25 m
+
+dark_fraction:
+  baseline: 0.25        # keep dark_frac < 0.25
+
+layover:
+  baseline: 0.3         # keep layovr_val < 0.3
+
+ice:
+  ice_clim_f: 0         # 0 = ice-free (climatology)
+  ice_dyn_f_valid:      # 0 = ice-free, -999 = fill (treated as no ice)
+    - 0
+    - -999
+
+partial_observation:
+  min_area_coverage: 0.8   # keep partial passes only if >= 80 % of the lake area is detected
+
+cross_track_distance:
+  min_m: 10000          # 10 km (nadir gap)
+  max_m: 60000          # 60 km (swath edge)
+
+crossover_calibration:
+  valid_values:         # xovr_cal_q values considered reliable
+    - 0
+    - 1
+
+minimum_observations:
+  per_lake_total: 8     # require >= 8 valid passes per lake
+
+classification:
+  gdw_barrier_buffer_baseline_m: 2000   # Tier 3: lake centroid within 2 km of a GDW dam/barrier
+  uncertain_size_threshold_km2: 5.0     # unmatched lakes below 5 km2 stay unlabelled (not natural)

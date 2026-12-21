@@ -1,0 +1,12 @@
+{
+  "model": "inceptiontime",
+  "n_lakes": 5202,
+  "positive_class": "managed_reservoir",
+  "seq_len": 64,
+  "channels": [
+    "wse_rel",
+    "wse_std",
+    "area_coverage",
+    "log_dt"
+  ]
+}

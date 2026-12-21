@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article and this repository."
+title: "A hydrological fingerprint of management: distinguishing reservoirs from natural lakes across India using SWOT data (code and data)"
+authors:
+  - family-names: Garg
+    given-names: Shubhangam
+  # TODO: add co-authors
+license: MIT
+repository-code: "https://github.com/shubhangamgarg/swot-india-management"
+# TODO: add doi (Zenodo release) and preferred-citation (the article) once available
