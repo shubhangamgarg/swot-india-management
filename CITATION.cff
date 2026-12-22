@@ -4,7 +4,13 @@ title: "A hydrological fingerprint of management: distinguishing reservoirs from
 authors:
   - family-names: Garg
     given-names: Shubhangam
-  # TODO: add co-authors
+    affiliation: "Indian Institute of Remote Sensing, ISRO, Dehradun, India"
+  - family-names: Singh
+    given-names: R. P.
+    affiliation: "Indian Institute of Remote Sensing, ISRO, Dehradun, India"
+  - family-names: Karnatak
+    given-names: Harish
+    affiliation: "Indian Institute of Remote Sensing, ISRO, Dehradun, India"
 license: MIT
 repository-code: "https://github.com/shubhangamgarg/swot-india-management"
 # TODO: add doi (Zenodo release) and preferred-citation (the article) once available
