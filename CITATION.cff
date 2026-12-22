@@ -13,4 +13,7 @@ authors:
     affiliation: "Indian Institute of Remote Sensing, ISRO, Dehradun, India"
 license: MIT
 repository-code: "https://github.com/shubhangamgarg/swot-india-management"
-# TODO: add doi (Zenodo release) and preferred-citation (the article) once available
+doi: 10.5281/zenodo.25516699
+version: v1.0.0
+date-released: 2026-12-22
+# TODO: add preferred-citation (the article) once published

@@ -1,5 +1,7 @@
 # A hydrological fingerprint of management: distinguishing reservoirs from natural lakes across India using SWOT data
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25516699.svg)](https://doi.org/10.5281/zenodo.25516699)
+
 Code and derived data for the article *"A hydrological fingerprint of management:
 learning to distinguish reservoirs from natural lakes across India using SWOT data"*
 (TODO: authors, journal, DOI).
@@ -177,7 +179,9 @@ following results:
 ## Citation
 
 If you use this code or data, please cite the article (TODO: full reference and
-DOI) and this repository (see `CITATION.cff`).
+DOI) and this repository: Garg, S., Singh, R. P., & Karnatak, H. (2026). Code and
+data (Version v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25516700 (all
+versions: https://doi.org/10.5281/zenodo.25516699; see `CITATION.cff`).
 
 ## License
 
